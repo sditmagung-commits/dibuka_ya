@@ -1,0 +1,14 @@
+KEJUTAN HARI IBU UNTUK NENG ❤️
+
+Cara menggunakan:
+1. Ekstrak ZIP terlebih dahulu.
+2. Buka file index.html di browser (disarankan Chrome).
+3. Jangan pindahkan folder assets; folder itu harus tetap sejajar dengan index.html.
+
+Struktur:
+index.html
+assets/
+  foto/
+  lagu/
+
+Foto dan lagu sekarang terpisah dari HTML, tetapi tetap dipanggil otomatis oleh halaman.
