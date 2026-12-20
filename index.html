@@ -740,7 +740,10 @@ html { scroll-behavior:smooth; }
 .cd-open{margin-top:12px;animation:cdPulse 2.2s ease-in-out infinite;}
 .cd-in{animation:cdFade 1.4s ease both}
 .gate-ribbon{margin-top:18px;width:calc(100% + 24px);box-sizing:border-box;padding:12px 18px;text-align:center;background:linear-gradient(180deg,#f9719c,#e0306f);color:#fff;font:italic 700 clamp(14px,4vw,16px)/1.35 Georgia,serif;border-radius:8px;box-shadow:0 8px 18px rgba(189,69,111,.3);}
-.gate-foot{margin-top:12px;max-width:340px;padding:11px 14px;box-sizing:border-box;border:1.5px dashed #d99ab0;border-radius:16px;background:#fffaf6;font:13px/1.5 Arial,sans-serif;color:#7a4a5c;}
+.gate-foot-wrap{margin-top:12px;display:flex;flex-direction:column;align-items:center;}
+.gate-foot-btn{padding:9px 26px;border-radius:999px;background:#fffaf6;border:1.5px dashed #d99ab0;color:#a0506c;font:700 13px Arial,sans-serif;letter-spacing:.5px;box-shadow:none;}
+.gate-foot-btn:hover{transform:none;filter:none;}
+.gate-nunggu{margin:10px 0 0;max-width:320px;color:#8a4a66;font:italic 600 14px/1.5 Georgia,serif;}
 .gate-bawah{width:calc(100% + 32px);margin:-6px -16px 0;}
 .gate-bawah img{display:block;width:100%;height:auto;}
 @keyframes cdTick{from{opacity:.25;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -777,7 +780,10 @@ html { scroll-behavior:smooth; }
    </div>
   </div>
   <div class="gate-ribbon">Simpan halaman ini dan kembali lagi ya 💗</div>
-  <div class="gate-foot">Dibuat dengan tulus, khusus untuk Neng &amp; Haura</div>
+  <div class="gate-foot-wrap">
+   <button class="gate-foot-btn" type="button" onclick="document.getElementById('nunggu').hidden=false">Buka</button>
+   <p class="gate-nunggu" id="nunggu" hidden>Nungguin yaa... 🤭 Sabar ya, belum waktunya.</p>
+  </div>
   <div class="gate-bawah" aria-hidden="true"><img src="gate_bawah.webp" alt=""></div>
  </div>
 </section>
