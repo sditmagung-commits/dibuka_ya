@@ -778,7 +778,7 @@ html { scroll-behavior:smooth; }
      <div class="cd-sep" aria-hidden="true">💗</div>
      <div class="cd-unit"><span class="cd-num" id="cdS">00</span><span class="cd-lab">DETIK</span></div>
     </div>
-    <div class="cd-date"><span>📅 22 Desember 2026</span><span aria-hidden="true">|</span><span>🕛 pukul 00.00 WIB</span></div>
+    <div class="cd-date"><span>📅 22 Desember 2026</span><span aria-hidden="true">|</span><span>🕕 pukul 06.15 WIB</span></div>
    </div>
    <div id="cdReady" hidden>
     <p class="gate-sub">Waktunya telah tiba. Ada sesuatu yang sudah menunggumu… 🌷</p>
@@ -923,9 +923,9 @@ function unlock(){
  song.play().catch(()=>{ document.querySelector('.player p').textContent='🎵 Tekan tombol Play untuk memulai lagu'; });
 }
 
-// Hitung mundur: terbuka pada 22 Desember 2026 pukul 00.00 WIB
+// Hitung mundur: terbuka pada 22 Desember 2026 pukul 06.15 WIB
 (function initCountdown(){
- const TARGET=Date.parse('2026-12-22T00:00:00+07:00');
+ const TARGET=Date.parse('2026-12-22T06:15:00+07:00');
  const wait=document.getElementById('cdWait'), ready=document.getElementById('cdReady');
  const els={d:document.getElementById('cdD'),h:document.getElementById('cdH'),m:document.getElementById('cdM'),s:document.getElementById('cdS')};
  const two=n=>String(n).padStart(2,'0');
