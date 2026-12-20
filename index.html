@@ -565,6 +565,61 @@ html { scroll-behavior:smooth; }
   border-radius:clamp(20px,4vw,30px);
   box-shadow:0 22px 46px rgba(133,68,90,.34), 0 6px 14px rgba(133,68,90,.20);
 }
+
+/* ===== TATA LETAK SIMETRIS: foto besar, seragam, tepat di tengah ===== */
+#photoScreen{
+  --pw:min(94vw,680px,max(220px,calc((100svh - 240px) * .8)));
+  --pw:min(94vw,680px,max(220px,calc((100dvh - 240px) * .8)));
+  align-items:center;
+  text-align:center;
+}
+#photoScreen > .kicker,
+#photoScreen > h1,
+#photoScreen .swipe-hint{
+  width:var(--pw);
+  max-width:none;
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+}
+#photoScreen > h1{font-size:clamp(26px,7vw,46px);}
+#photoScreen .hero-content{
+  width:100%;
+  max-width:none;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:0 auto;
+}
+#photoScreen #photoSlideshow{
+  width:var(--pw) !important;
+  max-width:none !important;
+  height:calc(var(--pw) * 1.25) !important;
+  max-height:none !important;
+  min-height:0 !important;
+  aspect-ratio:4 / 5;
+  margin:0 auto !important;
+}
+#photoScreen #photoSlideshow .photo-track,
+#photoScreen #photoSlideshow .photo-slide{width:100%;height:100%;}
+/* Semua foto sama ukurannya: mengisi penuh bingkai 4:5, tanpa bidang putih */
+#photoScreen #photoSlideshow .photo-slide img{
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:cover;
+  object-position:center;
+  border-radius:clamp(20px,4.5vw,32px);
+  box-shadow:0 22px 46px rgba(133,68,90,.34), 0 6px 14px rgba(133,68,90,.20);
+}
+/* Teks berjalan selebar foto */
+#photoScreen #lyricLane{
+  width:var(--pw) !important;
+  max-width:none;
+  margin-left:auto;
+  margin-right:auto;
+}
 </style>
 </head>
 <body>
