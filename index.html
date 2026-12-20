@@ -557,7 +557,7 @@ html { scroll-behavior:smooth; }
   <div class="kicker">Untuk seorang ibu yang luar biasa</div>
   <h1>Selamat Hari Ibu,<br>Neng ❤️</h1>
   <div class="hero-content">
-   <div class="photo-wrap" id="photoSlideshow" aria-label="Slideshow foto Neng dan Haura dengan efek muncul dan menghilang perlahan"><div class="photo-track"><div class="photo-slide"><img src="foto_01.webp" alt="Foto kenangan Neng dan Haura 1"></div><div class="photo-slide"><img src="foto_02.webp" alt="Foto kenangan Neng dan Haura 2"></div><div class="photo-slide"><img src="foto_03.webp" alt="Foto kenangan Neng dan Haura 3"></div><div class="photo-slide"><img src="foto_04.webp" alt="Foto kenangan Neng dan Haura 4"></div><div class="photo-slide"><img src="foto_05.webp" alt="Foto kenangan Neng dan Haura 1"></div><div class="photo-slide"><img src="foto_06.webp" alt="Foto kenangan Neng dan Haura 2"></div><div class="photo-slide"><img src="foto_07.webp" alt="Foto kenangan Neng dan Haura 3"></div><div class="photo-slide"><img src="foto_08.webp" alt="Foto kenangan Neng dan Haura 4"></div></div>
+   <div class="photo-wrap" id="photoSlideshow" aria-label="Slideshow foto Neng dan Haura dengan efek muncul dan menghilang perlahan"><div class="photo-track"><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_01.webp" alt="Foto kenangan Neng dan Haura 1"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_02.webp" alt="Foto kenangan Neng dan Haura 2"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_03.webp" alt="Foto kenangan Neng dan Haura 3"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_04.webp" alt="Foto kenangan Neng dan Haura 4"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_05.webp" alt="Foto kenangan Neng dan Haura 1"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_06.webp" alt="Foto kenangan Neng dan Haura 2"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_07.webp" alt="Foto kenangan Neng dan Haura 3"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_08.webp" alt="Foto kenangan Neng dan Haura 4"></div></div>
   </div>
   <div id="lyricLane" aria-live="polite" aria-label="Teks berjalan Selamat Hari Ibu untuk Neng">
    <div id="lyricLine">Selamat Hari Ibu untuk Neng ❤️</div>
@@ -574,7 +574,7 @@ html { scroll-behavior:smooth; }
    <section class="player">
   <p>🎵 🎵 Hari Istimewa — lagu spesial untuk Neng</p>
   <audio id="song" controls preload="metadata">
-   <source src="lagu_01.mp3" type="audio/mpeg">
+   <source src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/lagu_01.mp3" type="audio/mpeg">
    Browser ini belum mendukung pemutar audio.
   </audio>
  </section>
@@ -705,5 +705,20 @@ document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='E
 
 
 
+
+<script>
+document.querySelectorAll('#photoSlideshow img').forEach((img, index) => {
+  img.addEventListener('error', function () {
+    if (!this.dataset.pagesFallback) {
+      this.dataset.pagesFallback = '1';
+      this.src = new URL('foto_' + String(index + 1).padStart(2, '0') + '.webp',
+        'https://sditmagung-commits.github.io/dibuka_ya/').href;
+    } else {
+      this.alt = 'Foto ' + (index + 1) + ' belum dapat dimuat. Periksa nama file di GitHub.';
+      this.style.objectFit = 'contain';
+    }
+  });
+});
+</script>
 </body>
 </html>
