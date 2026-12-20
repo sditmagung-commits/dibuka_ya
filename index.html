@@ -834,22 +834,46 @@ html { scroll-behavior:smooth; }
      <div class="env-flap"></div>
      <div class="env-seal">❤️</div>
     </div>
-    <div class="env-hint" id="envHint">Ketuk amplop untuk membuka suratnya 💗</div>
+    <div class="env-hint" id="envHint">Amplop akan terbuka sendiri sebentar lagi 💗</div>
    </div>
    <div class="sound-toggle" id="soundToggle" role="button" tabindex="0" aria-pressed="true" aria-label="Suara ketikan">🔊 Suara ketikan: nyala</div>
    <div class="letter-reveal" id="letterReveal">
     <div class="letter-clip">
      <article class="letter-paper" id="letterPaper">
-      <p class="l-line l-greet">Untuk Neng, wanita hebat yang selalu aku kagumi. ❤️</p>
-      <p class="l-line">Neng, mungkin tidak semua orang tahu seberapa besar perjuanganmu setiap hari. Aku melihat bagaimana kamu terus bekerja, berusaha, dan menjalani hari tanpa mengenal lelah.</p>
-      <p class="l-line">Aku tahu, terkadang pekerjaan menjadi tempatmu menyibukkan diri, mungkin agar pikiranmu tidak terus kembali pada masa lalu. Namun, di balik semua kesibukan itu, aku tahu ada alasan yang jauh lebih besar adalah ❤️ Haura.</p>
-      <p class="l-line">Kamu sedang berjuang membangun kehidupan yang lebih baik untuknya. Ada banyak hal yang mungkin kamu simpan sendiri, ada lelah yang tidak selalu kamu ceritakan, dan ada air mata yang mungkin tidak semua orang lihat.</p>
-      <p class="l-line">Justru dari hal-hal sederhana itulah aku semakin kagum kepadamu. Dari caramu tetap berusaha, caramu memberikan kasih sayang kepada Haura, dan caramu terus melangkah meskipun hidup tidak selalu mudah.</p>
-      <p class="l-line">Neng, kamu tidak harus selalu terlihat kuat. Kamu juga boleh lelah, boleh beristirahat, dan boleh menangis. Jangan pernah merasa perjuanganmu tidak berarti.</p>
-      <p class="l-line">Terima kasih sudah menjadi ibu yang luar biasa bagi Haura. Semoga suatu hari nanti kamu bisa melihat ke belakang dan tersenyum, karena semua perjuanganmu telah membawamu pada kehidupan yang lebih indah.</p>
-      <p class="l-line">Tetaplah menjadi Neng yang aku kenal: kuat, penyayang, dan istimewa.</p>
-      <p class="l-line l-sign">Dengan penuh kagum,
-Agung 🌹</p>
+      <p class="l-line l-greet">Neng...</p>
+      <p class="l-line">Bolehkah Aa mengatakan sesuatu?</p>
+      <p class="l-line">Di antara banyak hal yang bisa membuat seseorang jatuh kagum,
+ternyata bukan hanya tentang senyuman,
+bukan pula tentang indahnya penampilan.</p>
+      <p class="l-line">Tetapi tentang bagaimana seorang perempuan
+mampu menyembunyikan lelah di balik senyuman,
+tetap kuat meski dunia terkadang terasa berat,
+dan tetap memberikan cinta meski dirinya sendiri
+mungkin membutuhkan seseorang untuk menguatkan.</p>
+      <p class="l-line">Dan itulah yang membuat Aa terkagum...</p>
+      <p class="l-line">Neng, Aa melihat sosok perempuan hebat dalam dirimu.
+Seorang ibu yang berjuang,
+seorang wanita yang punya hati,
+dan seseorang yang pantas mendapatkan kebahagiaan.</p>
+      <p class="l-line">Selamat Hari Ibu, Neng.</p>
+      <p class="l-line">Untuk Haura, semoga kelak tumbuh dengan penuh cinta
+dan selalu bangga memiliki ibu sehebat dirimu.</p>
+      <p class="l-line">Aa tahu, saat ini kita bukan pasangan.
+Kita belum memiliki cerita seperti sepasang kekasih.
+Namun Aa tidak ingin menyangkal bahwa ada rasa kagum
+yang perlahan tumbuh menjadi harapan.
+Aa tidak tahu bagaimana cerita kita nanti.
+Apakah waktu akan membawa kita lebih dekat,
+atau takdir akan menuliskan kisah yang berbeda.</p>
+      <p class="l-line">Tetapi jika suatu hari nanti
+Tuhan mengizinkan kita berjalan bersama,
+Aa ingin menjadi seseorang
+yang bukan hanya mengagumi senyummu,
+tetapi juga menemanimu ketika air matamu jatuh.</p>
+      <p class="l-line">Karena bagi Aa...</p>
+      <p class="l-line">Neng bukan sekadar seseorang yang menarik perhatian,
+tetapi seseorang yang membuat Aa ingin mengenal
+lebih jauh tentang arti ketulusan dan cinta.</p>
      </article>
     </div>
    </div>
@@ -1117,29 +1141,48 @@ document.querySelectorAll('#photoSlideshow img').forEach((img, index) => {
   lines.forEach((l,i)=>{l.style.minHeight='';});
   lines.forEach((l,i)=>{l.style.minHeight=l.offsetHeight+'px';});
  }
- function keepInView(el){
+function keepInView(el){
+  // Layar mengikuti posisi kursor ketikan agar tulisan selalu terlihat
   const r=el.getBoundingClientRect();
   const vh=window.innerHeight||document.documentElement.clientHeight;
-  if(r.bottom>vh-90) window.scrollBy({top:r.bottom-vh+150,behavior:'smooth'});
+  if(r.bottom>vh-110) window.scrollBy({top:r.bottom-vh+190,behavior:'smooth'});
+ }
+ // Jadwal sinkron dengan lagu: amplop terbuka di 2:22, ketikan selesai di 3:38
+ const song=document.getElementById('song');
+ const OPEN_AT=142, END_AT=218;
+ function songRunning(){return !!song&&!song.paused&&song.currentTime>0;}
+ let fallbackEnd=0;
+ function timeLeft(){return songRunning()?(END_AT-song.currentTime)*1000:fallbackEnd-performance.now();}
+ function weight(ch){
+  if(ch==='\n') return 260;
+  if(ch===' ') return 65;
+  if('.!?'.includes(ch)) return 340;
+  if(',:;'.includes(ch)) return 170;
+  return 55;
  }
  async function typeLetter(){
   const caret=document.createElement('span'); caret.className='l-caret';
   lines.forEach(l=>{l.textContent='';});
+  const pause=p=>p===0?900:650;
+  // total bobot seluruh surat, dipakai untuk membagi waktu sampai 3:38
+  let remW=0;
+  fullText.forEach((t,p)=>{Array.from(t).forEach(c=>{remW+=weight(c);});remW+=pause(p);});
+  fallbackEnd=performance.now()+(END_AT-OPEN_AT)*1000-3000;
+  const pace=w=>Math.max(8,w*Math.max(timeLeft(),0)/Math.max(remW,1));
   for(let p=0;p<lines.length&&!skip;p++){
    const el=lines[p], chars=Array.from(fullText[p]);
    el.appendChild(caret);
    for(let i=0;i<chars.length&&!skip;i++){
-    const ch=chars[i];
+    const ch=chars[i], w=weight(ch);
     const sp=document.createElement('span'); sp.className='l-ch'; sp.textContent=ch;
     el.insertBefore(sp,caret);
     if(ch===' ') tick('space'); else if(ch!=='\n') tick('key');
-    if(i%40===0) keepInView(el);
-    let d=40+Math.random()*30;
-    if(ch===' ') d+=10;
-    if('.!?'.includes(ch)) d=340; else if(',:;'.includes(ch)) d=170;
+    if(i%12===0||ch==='\n') keepInView(caret);
+    const d=pace(w)*(0.85+Math.random()*.3);
+    remW-=w;
     await wait(d);
    }
-   if(!skip){ tick('end'); await wait(p===0?900:650); }
+   if(!skip){ tick('end'); const w=pause(p); await wait(pace(w)); remW-=w; keepInView(caret); }
   }
   finishTyping();
  }
@@ -1150,6 +1193,7 @@ document.querySelectorAll('#photoSlideshow img').forEach((img, index) => {
  async function openLetter(){
   if(opened) return; opened=true; clearTimeout(autoTimer);
   getCtx(); if(actx&&actx.state==='suspended') actx.resume();
+  try{env.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}
   env.classList.add('open');
   document.getElementById('envHint').style.visibility='hidden';
   await wait(reduced?0:1900);
@@ -1162,10 +1206,15 @@ document.querySelectorAll('#photoSlideshow img').forEach((img, index) => {
   typeLetter();
  }
  if(paper) paper.addEventListener('click',()=>{if(opened) finishTyping();});
+ function tryOpenByTap(){ if(songRunning()&&song.currentTime<OPEN_AT) return; openLetter(); }
  if(env){
-  env.addEventListener('click',openLetter);
-  env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
-  onVisible(env,.6,()=>{autoTimer=setTimeout(openLetter,7000);});
+  env.addEventListener('click',tryOpenByTap);
+  env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tryOpenByTap();}});
+ }
+ if(song){
+  song.addEventListener('timeupdate',()=>{
+   if(!opened&&song.currentTime>=OPEN_AT&&song.currentTime<END_AT-5) openLetter();
+  });
  }
  const cards=Array.from(document.querySelectorAll('#reasonList .fc'));
  const note=document.getElementById('rNote');
