@@ -430,7 +430,7 @@ html { scroll-behavior:smooth; }
   <div class="kicker">Untuk seorang ibu yang luar biasa</div>
   <h1>Selamat Hari Ibu,<br>Neng ❤️</h1>
   <div class="hero-content">
-   <div class="photo-wrap" id="photoSlideshow" aria-label="Slideshow foto Neng dan Haura dengan efek muncul dan menghilang perlahan"><div class="photo-track"><div class="photo-slide"><img src="assets/foto/foto_01.webp" alt="Foto kenangan Neng dan Haura 1"></div><div class="photo-slide"><img src="assets/foto/foto_02.webp" alt="Foto kenangan Neng dan Haura 2"></div><div class="photo-slide"><img src="assets/foto/foto_03.webp" alt="Foto kenangan Neng dan Haura 3"></div><div class="photo-slide"><img src="assets/foto/foto_04.webp" alt="Foto kenangan Neng dan Haura 4"></div><div class="photo-slide"><img src="assets/foto/foto_05.webp" alt="Foto kenangan Neng dan Haura 1"></div><div class="photo-slide"><img src="assets/foto/foto_06.webp" alt="Foto kenangan Neng dan Haura 2"></div><div class="photo-slide"><img src="assets/foto/foto_07.webp" alt="Foto kenangan Neng dan Haura 3"></div><div class="photo-slide"><img src="assets/foto/foto_08.webp" alt="Foto kenangan Neng dan Haura 4"></div></div>
+   <div class="photo-wrap" id="photoSlideshow" aria-label="Slideshow foto Neng dan Haura dengan efek muncul dan menghilang perlahan"><div class="photo-track"><div class="photo-slide"><img src="foto_01.webp" alt="Foto kenangan Neng dan Haura 1"></div><div class="photo-slide"><img src="foto_02.webp" alt="Foto kenangan Neng dan Haura 2"></div><div class="photo-slide"><img src="foto_03.webp" alt="Foto kenangan Neng dan Haura 3"></div><div class="photo-slide"><img src="foto_04.webp" alt="Foto kenangan Neng dan Haura 4"></div><div class="photo-slide"><img src="foto_05.webp" alt="Foto kenangan Neng dan Haura 1"></div><div class="photo-slide"><img src="foto_06.webp" alt="Foto kenangan Neng dan Haura 2"></div><div class="photo-slide"><img src="foto_07.webp" alt="Foto kenangan Neng dan Haura 3"></div><div class="photo-slide"><img src="foto_08.webp" alt="Foto kenangan Neng dan Haura 4"></div></div>
   </div>
   <div id="lyricLane" aria-live="polite" aria-label="Teks berjalan Selamat Hari Ibu untuk Neng">
    <div id="lyricLine">Selamat Hari Ibu untuk Neng ❤️</div>
@@ -447,7 +447,7 @@ html { scroll-behavior:smooth; }
    <section class="player">
   <p>🎵 🎵 Hari Istimewa — lagu spesial untuk Neng</p>
   <audio id="song" controls preload="metadata">
-   <source src="assets/lagu/lagu_01.mp3" type="audio/mpeg">
+   <source src="lagu_01.mp3" type="audio/mpeg">
    Browser ini belum mendukung pemutar audio.
   </audio>
  </section>
@@ -515,7 +515,7 @@ document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='E
  const allSlides=Array.from(frame.querySelectorAll('.photo-slide'));
  // Galeri HTML menyimpan empat foto asli lalu salinan untuk marquee lama;
  // gunakan empat foto asli saja agar tidak ada pengulangan ganda.
- const slides=allSlides.slice(0,4);
+ const slides=allSlides;
  allSlides.slice(4).forEach(slide=>slide.remove());
  if(!slides.length) return;
  let current=0, timer=null, resumeTimer=null, isPressed=false;
