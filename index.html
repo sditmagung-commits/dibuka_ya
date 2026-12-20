@@ -559,4 +559,566 @@ html { scroll-behavior:smooth; }
   height:auto;
   max-width:100%;
   max-height:100%;
- 
+  object-fit:fill;
+  background:none;
+  border:0;
+  border-radius:clamp(20px,4vw,30px);
+  box-shadow:0 22px 46px rgba(133,68,90,.34), 0 6px 14px rgba(133,68,90,.20);
+}
+
+/* ===== TATA LETAK SIMETRIS: foto besar, seragam, tepat di tengah ===== */
+#photoScreen{
+  --pw:min(94vw,680px,max(220px,calc((100svh - 240px) * .8)));
+  --pw:min(94vw,680px,max(220px,calc((100dvh - 240px) * .8)));
+  align-items:center;
+  text-align:center;
+}
+#photoScreen > .kicker,
+#photoScreen > h1,
+#photoScreen .swipe-hint{
+  width:var(--pw);
+  max-width:none;
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+}
+#photoScreen > h1{font-size:clamp(26px,7vw,46px);}
+#photoScreen .hero-content{
+  width:100%;
+  max-width:none;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:0 auto;
+}
+#photoScreen #photoSlideshow{
+  width:var(--pw) !important;
+  max-width:none !important;
+  height:calc(var(--pw) * 1.25) !important;
+  max-height:none !important;
+  min-height:0 !important;
+  aspect-ratio:4 / 5;
+  margin:0 auto !important;
+}
+#photoScreen #photoSlideshow .photo-track,
+#photoScreen #photoSlideshow .photo-slide{width:100%;height:100%;}
+/* Semua foto sama ukurannya: mengisi penuh bingkai 4:5, tanpa bidang putih */
+#photoScreen #photoSlideshow .photo-slide img{
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:cover;
+  object-position:center;
+  border-radius:clamp(20px,4.5vw,32px);
+  box-shadow:0 22px 46px rgba(133,68,90,.34), 0 6px 14px rgba(133,68,90,.20);
+}
+/* Teks berjalan selebar foto */
+#photoScreen #lyricLane{
+  width:var(--pw) !important;
+  max-width:none;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+
+/* ===== BAGIAN BARU: surat beramplop + kartu alasan (pink pastel) ===== */
+.extra-screen{justify-content:center;padding:clamp(28px,6vh,56px) clamp(14px,4vw,30px);box-sizing:border-box}
+.extra-inner{width:min(100%,720px);margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.extra-kicker{font:600 clamp(10px,2.6vw,12px)/1.3 Arial,sans-serif;letter-spacing:clamp(2px,.6vw,3px);text-transform:uppercase;color:#b3738a;margin-bottom:12px}
+.extra-title{margin:0 0 clamp(16px,3vh,24px);color:#873b59;font-family:Georgia,serif;font-size:clamp(19px,5.2vw,34px);line-height:1.3;width:100%;box-sizing:border-box;padding:0 4px;overflow-wrap:break-word}
+.envelope-wrap{display:flex;flex-direction:column;align-items:center;width:100%;overflow:hidden;max-height:520px;transition:max-height 1.1s ease .1s,opacity .9s ease,margin .9s ease}
+.envelope-wrap.done{max-height:0;opacity:0;margin:0;pointer-events:none}
+.envelope{position:relative;width:min(78vw,300px);aspect-ratio:3/2;cursor:pointer;margin:78px 0 6px;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 16px 26px rgba(133,68,90,.28));animation:envFloat 3.4s ease-in-out infinite;perspective:800px}
+.envelope.open{animation:none}
+@keyframes envFloat{50%{transform:translateY(-6px)}}
+.envelope>div{position:absolute;left:0;right:0}
+.env-back{top:0;bottom:0;background:linear-gradient(145deg,#f9c6d5,#f2a9bf);border-radius:10px}
+.env-paper{left:8%!important;right:8%!important;top:6%;height:78%;background:#fffdfb;border-radius:6px;box-shadow:0 2px 8px rgba(133,68,90,.15);display:flex;align-items:center;justify-content:center;font-size:34px;transition:transform 1s cubic-bezier(.3,.7,.2,1) .55s;z-index:2}
+.envelope.open .env-paper{transform:translateY(-55%)}
+.env-front{bottom:0;top:0;border-radius:10px;z-index:3;background:linear-gradient(145deg,#f6b6ca,#f9c6d5);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.env-flap{top:0;height:56%;background:linear-gradient(180deg,#f3a3bb,#f8bfd0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .8s ease,z-index 0s linear .4s;z-index:4;border-radius:10px 10px 0 0}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.env-seal{left:50%!important;right:auto!important;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ef7a9c,#c23c68);box-shadow:0 3px 8px rgba(133,68,90,.4);display:flex;align-items:center;justify-content:center;font-size:20px;z-index:5;transition:opacity .4s ease,transform .5s ease}
+.envelope.open .env-seal{opacity:0;transform:scale(.4)}
+.env-hint{margin-top:14px;color:#a87585;font:13px/1.4 Arial,sans-serif;animation:hintPulse 2s ease-in-out infinite}
+@keyframes hintPulse{50%{opacity:.45}}
+.letter-reveal{display:grid;grid-template-rows:0fr;width:100%;transition:grid-template-rows 1.6s ease}
+.letter-reveal.show{grid-template-rows:1fr}
+.letter-clip{overflow:hidden;min-height:0;padding:0 2px 6px}
+.letter-paper{box-sizing:border-box;width:100%;text-align:left;padding:clamp(22px,6vw,40px) clamp(18px,5.5vw,38px);border-radius:22px;background:linear-gradient(180deg,#fffdfb,#fff3f6);border:1px solid #fff;box-shadow:0 18px 46px rgba(133,68,90,.25),0 5px 12px rgba(133,68,90,.12);position:relative}
+.letter-paper::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(224,130,160,.45);border-radius:16px;pointer-events:none}
+.l-line{margin:0 0 1.05em;font:clamp(14.5px,3.9vw,17.5px)/1.85 Georgia,serif;color:#684b57;opacity:0;transform:translateY(12px);transition:opacity 1.1s ease,transform 1.1s ease}
+.l-line.in{opacity:1;transform:none}
+.l-greet{font-weight:700;color:#873b59;font-size:clamp(16px,4.4vw,20px)}
+.l-sign{text-align:right;margin:1.4em 0 0;font-style:italic;color:#873b59}
+.reason-list{width:100%;display:grid;grid-template-columns:1fr;gap:clamp(10px,2.4vw,16px)}
+@media(min-width:620px){.reason-list{grid-template-columns:repeat(2,1fr)}}
+.r-card{box-sizing:border-box;display:flex;align-items:center;gap:14px;text-align:left;padding:clamp(14px,3.6vw,20px);border-radius:20px;background:linear-gradient(145deg,#fffdfb,#ffeef3);border:1px solid #fff;box-shadow:0 12px 28px rgba(133,68,90,.18),0 3px 8px rgba(133,68,90,.10);opacity:0;transform:translateY(20px) scale(.97);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.r-card.in{opacity:1;transform:none}
+.r-icon{flex:0 0 auto;width:clamp(46px,12vw,58px);height:clamp(46px,12vw,58px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(24px,6.5vw,30px);background:linear-gradient(145deg,#ffd6e2,#f8b4c9);box-shadow:inset 0 0 0 2px #fff,0 4px 10px rgba(189,69,111,.25)}
+.r-body{min-width:0}
+.r-num{font:700 11px/1 Arial,sans-serif;letter-spacing:2px;color:#c9708d;margin-bottom:4px}
+.r-card h3{margin:0 0 4px;font:700 clamp(15px,4.1vw,17px)/1.3 Georgia,serif;color:#873b59;text-transform:uppercase;letter-spacing:.3px}
+.r-card p{margin:0;font:clamp(13px,3.5vw,14.5px)/1.6 Arial,sans-serif;color:#7a5663}
+.r-note,.r-closing{opacity:0;transform:translateY(14px);transition:opacity 1.3s ease,transform 1.3s ease}
+.r-note.in,.r-closing.in{opacity:1;transform:none}
+.r-note{margin:clamp(18px,3.5vh,26px) 0 0;color:#873b59;font:italic 600 clamp(15px,4vw,18px)/1.7 Georgia,serif;max-width:560px}
+.r-closing{margin-top:clamp(18px,3.5vh,28px);width:100%;box-sizing:border-box;padding:clamp(24px,6vw,36px) clamp(18px,5vw,32px);border-radius:26px;background:linear-gradient(145deg,#fffdfb,#ffe8ef);border:2px solid #f4d39a;box-shadow:0 18px 50px rgba(86,35,58,.20)}
+.r-closing-flower{font-size:clamp(28px,7vw,40px);margin-bottom:10px}
+.r-closing p{margin:0;color:#873b59;font:600 clamp(15.5px,4.2vw,19px)/1.75 Georgia,serif}
+@media(prefers-reduced-motion:reduce){.envelope,.env-hint{animation:none}.l-line,.r-card,.r-note,.r-closing{transition:none}}
+
+/* ===== Efek ketikan ===== */
+.l-line{opacity:1!important;transform:none!important;transition:none!important;white-space:pre-line}
+.l-caret{display:inline-block;width:2px;height:1.05em;margin-left:1px;vertical-align:-.14em;background:#bd456f;animation:caretBlink .75s steps(1) infinite}
+@keyframes caretBlink{50%{opacity:0}}
+.sound-toggle{display:none;margin:0 0 12px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid #f3c3d2;color:#a05575;font:12px/1.3 Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.sound-toggle.show{display:inline-block}
+
+/* Huruf muncul memudar lembut */
+.l-ch{display:inline;animation:chIn .9s ease-out both}
+@keyframes chIn{from{opacity:0;filter:blur(3px);transform:translateY(3px)}60%{filter:blur(.6px)}to{opacity:1;filter:blur(0);transform:none}}
+@media(prefers-reduced-motion:reduce){.l-ch{animation:none}}
+
+/* ===== Flashcard alasan ===== */
+.fc-sub{margin:-4px 0 14px;color:#a87585;font:13px/1.4 Arial,sans-serif}
+.reason-list{grid-template-columns:repeat(2,1fr)!important;gap:clamp(10px,2.6vw,16px)!important}
+@media(min-width:700px){.reason-list{grid-template-columns:repeat(3,1fr)!important}}
+.fc{position:relative;aspect-ratio:1/1.22;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none;
+ opacity:0;transform:translateY(20px) scale(.97);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.fc.in{opacity:1;transform:none}
+.fc-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1)}
+.fc.flipped .fc-inner{transform:rotateY(180deg)}
+.fc:focus-visible{box-shadow:0 0 0 3px #e8a0b8;border-radius:20px}
+.fc-face{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+ padding:clamp(10px,3vw,16px);border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ box-shadow:0 12px 26px rgba(133,68,90,.22),0 3px 8px rgba(133,68,90,.12)}
+.fc-front{background:linear-gradient(150deg,#ffd9e5,#f7a9c3);border:2px solid #fff;color:#873b59}
+.fc-icon{width:clamp(52px,15vw,66px);height:clamp(52px,15vw,66px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(28px,8vw,36px);
+ background:linear-gradient(145deg,#fffdfb,#ffe4ec);box-shadow:inset 0 0 0 2px #fff,0 5px 12px rgba(189,69,111,.3)}
+.fc-no{margin-top:12px;font:700 clamp(13px,3.6vw,15px)/1.2 Georgia,serif;letter-spacing:.4px}
+.fc-tap{margin-top:6px;font:11px/1.3 Arial,sans-serif;color:#a0506c;opacity:.85}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(150deg,#fffdfb,#ffeaf1);border:2px solid #f4d39a;color:#684b57;justify-content:flex-start;padding-top:clamp(12px,3.4vw,18px)}
+.fc-bicon{font-size:clamp(20px,5.5vw,24px);margin-bottom:4px}
+.fc-back h3{margin:0 0 6px;font:700 clamp(11.5px,3.2vw,13.5px)/1.3 Georgia,serif;color:#873b59;text-transform:uppercase;letter-spacing:.3px}
+.fc-back p{margin:0;font:clamp(11.5px,3.1vw,13px)/1.5 Arial,sans-serif;color:#7a5663}
+.fc-count{margin-top:16px;color:#a87585;font:13px/1.4 Arial,sans-serif}
+.r-closing{display:none}
+.r-closing.in{display:block}
+@media(prefers-reduced-motion:reduce){.fc,.fc-inner{transition:none}}
+
+/* Popup setelah semua kartu terbuka (gaya sama dengan popup akhir) */
+#reasonPopup{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(70,32,49,.28);backdrop-filter:blur(5px);opacity:0;transition:opacity 1.2s ease}
+#reasonPopup.show{display:flex;opacity:1}
+.rp-card{width:min(92vw,560px);box-sizing:border-box;padding:clamp(28px,7vw,50px) clamp(20px,6vw,40px);border-radius:28px;text-align:center;background:linear-gradient(145deg,#fffdfb,#ffe8ef);border:2px solid #f4d39a;box-shadow:0 22px 80px rgba(86,35,58,.28);transform:translateY(18px) scale(.96);transition:transform 1.2s ease}
+#reasonPopup.show .rp-card{transform:none}
+.rp-flower{font-size:clamp(32px,8vw,48px);margin-bottom:12px}
+.rp-card h2{margin:0;color:#873b59;font-family:Georgia,serif;font-size:clamp(25px,7vw,40px);line-height:1.2;overflow-wrap:break-word}
+.rp-card p{margin:16px 0 0;color:#8f5a6c;font:600 clamp(15px,4vw,18px)/1.75 Georgia,serif}
+.rp-close{display:inline-block;margin-top:22px;padding:11px 26px;border-radius:999px;background:linear-gradient(135deg,#e77e9b,#bd456f);color:#fff;font:bold 14px Arial,sans-serif;box-shadow:0 8px 18px #bd456f44;cursor:pointer;-webkit-tap-highlight-color:transparent}
+</style>
+</head>
+<body>
+<div class="petals">✿　✧　　 ❀　　　 ✿　　❀　　✧　　 ✿</div>
+<section class="screen" id="gate">
+ <div class="card">
+  <div class="kicker">Sebuah kejutan kecil untukmu</div>
+  <div class="flower">🌷</div>
+  <h1>Untuk Neng,<br>Wanita Hebat</h1>
+  <p class="sub">Silakan ketik <strong>“neng hebat”</strong> untuk membuka kejutan spesial ini. 🌷</p>
+  <input id="password" type="password" placeholder="Masukkan password" autocomplete="off" aria-label="Password">
+  <button onclick="unlock()">Buka Kejutan ✨</button>
+  <div id="error" aria-live="polite"></div>
+  <div class="foot">Dibuat dengan tulus, khusus untuk Neng & Haura</div>
+ </div>
+</section>
+
+<main id="surprise">
+ <section id="photoScreen" class="page-screen">
+  <div class="kicker">Untuk seorang ibu yang luar biasa</div>
+  <h1>Selamat Hari Ibu,<br>Neng ❤️</h1>
+  <div class="hero-content">
+   <div class="photo-wrap" id="photoSlideshow" aria-label="Slideshow foto Neng dan Haura dengan efek muncul dan menghilang perlahan"><div class="photo-track"><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_01.webp" alt="Foto kenangan Neng dan Haura 1"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_02.webp" alt="Foto kenangan Neng dan Haura 2"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_03.webp" alt="Foto kenangan Neng dan Haura 3"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_04.webp" alt="Foto kenangan Neng dan Haura 4"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_05.webp" alt="Foto kenangan Neng dan Haura 1"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_06.webp" alt="Foto kenangan Neng dan Haura 2"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_07.webp" alt="Foto kenangan Neng dan Haura 3"></div><div class="photo-slide"><img src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/foto_08.webp" alt="Foto kenangan Neng dan Haura 4"></div></div>
+  </div>
+  <div id="lyricLane" aria-live="polite" aria-label="Teks berjalan Selamat Hari Ibu untuk Neng">
+   <div id="lyricLine">Selamat Hari Ibu untuk Neng ❤️</div>
+  </div>
+  <div class="swipe-hint">Pesan spesial ada di layar berikutnya 💗</div>
+ </section>
+ <section id="messageScreen" class="page-screen">
+  <div class="message-screen-inner">
+   <section class="message">
+  <h2>Wanita Hebat 🌹</h2>
+  <p>Teruslah menjadi ibu yang kuat, penuh kasih, dan luar biasa bagi buah hatimu. Semoga setiap lelahmu menjadi berkah dan setiap langkahmu selalu dipenuhi kebahagiaan. Kamu begitu istimewa.</p>
+  <div class="signature">Untuk Neng, dan Haura yang selalu menjadi bagian terindah dari ceritamu.</div>
+ </section>
+   <section class="player">
+  <p>🎵 🎵 Hari Istimewa — lagu spesial untuk Neng</p>
+  <audio id="song" controls preload="metadata">
+   <source src="https://raw.githubusercontent.com/sditmagung-commits/dibuka_ya/main/lagu_01.mp3" type="audio/mpeg">
+   Browser ini belum mendukung pemutar audio.
+  </audio>
+ </section>
+   <div class="foot">Semoga hari-harimu selalu dipenuhi hal-hal baik. ✨</div>
+  </div>
+ </section>
+
+ <section id="letterScreen" class="page-screen extra-screen" aria-label="Surat untuk Neng">
+  <div class="extra-inner">
+   <div class="extra-kicker">Sebuah surat kecil</div>
+   <div class="envelope-wrap" id="envelopeWrap">
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Ketuk untuk membuka surat">
+     <div class="env-back"></div>
+     <div class="env-paper"><span>💌</span></div>
+     <div class="env-front"></div>
+     <div class="env-flap"></div>
+     <div class="env-seal">❤️</div>
+    </div>
+    <div class="env-hint" id="envHint">Ketuk amplop untuk membuka suratnya 💗</div>
+   </div>
+   <div class="sound-toggle" id="soundToggle" role="button" tabindex="0" aria-pressed="true" aria-label="Suara ketikan">🔊 Suara ketikan: nyala</div>
+   <div class="letter-reveal" id="letterReveal">
+    <div class="letter-clip">
+     <article class="letter-paper" id="letterPaper">
+      <p class="l-line l-greet">Untuk Neng, wanita hebat yang selalu aku kagumi. ❤️</p>
+      <p class="l-line">Neng, mungkin tidak semua orang tahu seberapa besar perjuanganmu setiap hari. Aku melihat bagaimana kamu terus bekerja, berusaha, dan menjalani hari tanpa mengenal lelah.</p>
+      <p class="l-line">Aku tahu, terkadang pekerjaan menjadi tempatmu menyibukkan diri, mungkin agar pikiranmu tidak terus kembali pada masa lalu. Namun, di balik semua kesibukan itu, aku tahu ada alasan yang jauh lebih besar adalah ❤️ Haura.</p>
+      <p class="l-line">Kamu sedang berjuang membangun kehidupan yang lebih baik untuknya. Ada banyak hal yang mungkin kamu simpan sendiri, ada lelah yang tidak selalu kamu ceritakan, dan ada air mata yang mungkin tidak semua orang lihat.</p>
+      <p class="l-line">Justru dari hal-hal sederhana itulah aku semakin kagum kepadamu. Dari caramu tetap berusaha, caramu memberikan kasih sayang kepada Haura, dan caramu terus melangkah meskipun hidup tidak selalu mudah.</p>
+      <p class="l-line">Neng, kamu tidak harus selalu terlihat kuat. Kamu juga boleh lelah, boleh beristirahat, dan boleh menangis. Jangan pernah merasa perjuanganmu tidak berarti.</p>
+      <p class="l-line">Terima kasih sudah menjadi ibu yang luar biasa bagi Haura. Semoga suatu hari nanti kamu bisa melihat ke belakang dan tersenyum, karena semua perjuanganmu telah membawamu pada kehidupan yang lebih indah.</p>
+      <p class="l-line">Tetaplah menjadi Neng yang aku kenal: kuat, penyayang, dan istimewa.</p>
+      <p class="l-line l-sign">Dengan penuh kagum,
+Agung 🌹</p>
+     </article>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="reasonsScreen" class="page-screen extra-screen" aria-label="Alasan aku kagum padamu">
+  <div class="extra-inner">
+   <div class="extra-kicker">Dari hati yang paling dalam</div>
+   <h2 class="extra-title">🌹 Alasan Aku Kagum Padamu 🌹</h2>
+   <p class="fc-sub">Ketuk setiap kartu untuk membaca alasannya 💗</p>
+   <div class="reason-list" id="reasonList">
+    <div class="fc" role="button" tabindex="0" aria-label="Alasan ke-1, ketuk untuk membuka"><div class="fc-inner"><div class="fc-face fc-front"><div class="fc-icon">🌷</div><div class="fc-no">Alasan ke-1</div><div class="fc-tap">Ketuk untuk membuka</div></div><div class="fc-face fc-back"><div class="fc-bicon">🌷</div><h3>Kamu begitu sabar</h3><p>Kamu tetap berusaha menghadapi berbagai keadaan, bahkan ketika semuanya tidak berjalan sesuai harapan.</p></div></div></div>
+    <div class="fc" role="button" tabindex="0" aria-label="Alasan ke-2, ketuk untuk membuka"><div class="fc-inner"><div class="fc-face fc-front"><div class="fc-icon">💗</div><div class="fc-no">Alasan ke-2</div><div class="fc-tap">Ketuk untuk membuka</div></div><div class="fc-face fc-back"><div class="fc-bicon">💗</div><h3>Kamu begitu penyayang</h3><p>Kasih sayangmu kepada Haura terlihat dari perjuangan dan perhatian yang selalu kamu berikan.</p></div></div></div>
+    <div class="fc" role="button" tabindex="0" aria-label="Alasan ke-3, ketuk untuk membuka"><div class="fc-inner"><div class="fc-face fc-front"><div class="fc-icon">🌸</div><div class="fc-no">Alasan ke-3</div><div class="fc-tap">Ketuk untuk membuka</div></div><div class="fc-face fc-back"><div class="fc-bicon">🌸</div><h3>Kamu begitu peduli</h3><p>Kamu tidak hanya memikirkan dirimu sendiri. Ada hati kecil yang selalu kamu perjuangkan dan kamu jaga.</p></div></div></div>
+    <div class="fc" role="button" tabindex="0" aria-label="Alasan ke-4, ketuk untuk membuka"><div class="fc-inner"><div class="fc-face fc-front"><div class="fc-icon">🌼</div><div class="fc-no">Alasan ke-4</div><div class="fc-tap">Ketuk untuk membuka</div></div><div class="fc-face fc-back"><div class="fc-bicon">🌼</div><h3>Kamu begitu penuh rasa ingin tahu</h3><p>Kamu selalu ingin belajar, memahami sesuatu, dan mencari cara agar kehidupan menjadi lebih baik.</p></div></div></div>
+    <div class="fc" role="button" tabindex="0" aria-label="Alasan ke-5, ketuk untuk membuka"><div class="fc-inner"><div class="fc-face fc-front"><div class="fc-icon">💞</div><div class="fc-no">Alasan ke-5</div><div class="fc-tap">Ketuk untuk membuka</div></div><div class="fc-face fc-back"><div class="fc-bicon">💞</div><h3>Kamu begitu bersemangat</h3><p>Meski lelah, kamu tetap bangkit dan melanjutkan langkah. Kamu tidak mudah menyerah pada keadaan.</p></div></div></div>
+    <div class="fc" role="button" tabindex="0" aria-label="Alasan ke-6, ketuk untuk membuka"><div class="fc-inner"><div class="fc-face fc-front"><div class="fc-icon">🌹</div><div class="fc-no">Alasan ke-6</div><div class="fc-tap">Ketuk untuk membuka</div></div><div class="fc-face fc-back"><div class="fc-bicon">🌹</div><h3>Kamu begitu istimewa</h3><p>Tidak ada yang benar-benar bisa menggantikan dirimu. Caramu bertahan, menyayangi, dan memperjuangkan Haura menjadikanmu wanita yang luar biasa.</p></div></div></div>
+   </div>
+   <div class="fc-count" id="fcCount">0 dari 6 alasan terbuka</div>
+   <p class="r-note" id="rNote">❤️ Neng, mungkin kamu tidak selalu menyadari betapa hebatnya dirimu. Tapi aku melihat perjuangan itu, dan aku bangga kepadamu.</p>
+   <div class="r-closing" id="rClosing">
+    <div class="r-closing-flower">🌷✨🌸</div>
+    <p>Neng, jangan pernah meragukan dirimu sendiri. Ada banyak alasan untuk bangga menjadi dirimu. Salah satunya adalah Haura, dan salah satunya lagi adalah perjuanganmu yang tidak pernah berhenti.</p>
+   </div>
+  </div>
+ </section>
+</main>
+<script>
+let celebrationTimer = null;
+function startCelebration(){
+ const layer=document.getElementById('celebration');
+ layer.style.display='block';
+ const symbols=['🌸','🌷','🌹','💗','💕','✨','🌼'];
+ function addFallingItem(){
+  const item=document.createElement('span');
+  item.className='fall-item';
+  item.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  item.style.setProperty('--x',Math.random()*100+'vw');
+  item.style.setProperty('--size',(18+Math.random()*20)+'px');
+  item.style.setProperty('--duration',(5+Math.random()*5)+'s');
+  item.style.setProperty('--delay','0s');
+  item.style.setProperty('--drift',(Math.random()*160-80)+'px');
+  layer.appendChild(item);
+  setTimeout(()=>item.remove(),10500);
+ }
+ for(let i=0;i<18;i++) setTimeout(addFallingItem,i*180);
+ celebrationTimer=setInterval(addFallingItem,380);
+}
+function stopCelebrationAndShowMessage(){
+ if(celebrationTimer) clearInterval(celebrationTimer);
+ const layer=document.getElementById('celebration');
+ layer.style.display='none';
+ const popup=document.getElementById('finalPopup');
+ popup.style.display='flex';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>popup.classList.add('show')));
+}
+function unlock(){
+ const val=document.getElementById('password').value;
+ if(val === 'neng hebat'){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('surprise').style.display='flex';
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Minta mode fullscreen melalui interaksi tombol login; jika ditolak, layout tetap memenuhi viewport.
+  const page=document.documentElement;
+  if(page.requestFullscreen){page.requestFullscreen().catch(()=>{});}
+  else if(page.webkitRequestFullscreen){try{page.webkitRequestFullscreen();}catch(e){}}
+  startCelebration();
+  const song=document.getElementById('song');
+  song.addEventListener('ended',stopCelebrationAndShowMessage,{once:true});
+  song.play().catch(()=>{ document.querySelector('.player p').textContent='🎵 Tekan tombol Play untuk memulai lagu'; });
+ } else {
+  document.getElementById('error').textContent='Password belum tepat. Coba sekali lagi ya. 🌸';
+  document.getElementById('password').value='';
+  document.getElementById('password').focus();
+ }
+}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+
+
+// Galeri fade: berganti perlahan. Sentuh/tahan foto untuk menjeda;
+// setelah jari dilepas, slideshow menunggu sebentar lalu berjalan lagi.
+(function initGentlePhotoSlideshow(){
+ const frame=document.getElementById('photoSlideshow');
+ if(!frame) return;
+ const allSlides=Array.from(frame.querySelectorAll('.photo-slide'));
+ // Gunakan seluruh foto yang sudah diunggah (hingga delapan foto).
+ const slides=allSlides;
+ if(!slides.length) return;
+ let current=0, timer=null, resumeTimer=null, isPressed=false;
+ const reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ slides.forEach((slide,index)=>{
+   slide.classList.toggle('is-active',index===0);
+   slide.setAttribute('aria-hidden',index===0?'false':'true');
+ });
+ frame.setAttribute('role','button');
+ frame.setAttribute('tabindex','0');
+ frame.setAttribute('aria-label','Galeri foto. Sentuh atau tekan untuk menjeda sebentar.');
+ function clearTimers(){ if(timer){clearTimeout(timer);timer=null;} if(resumeTimer){clearTimeout(resumeTimer);resumeTimer=null;} }
+ function showNext(){
+   if(isPressed) return;
+   const next=(current+1)%slides.length;
+   slides[current].classList.remove('is-active');
+   slides[current].setAttribute('aria-hidden','true');
+   slides[next].classList.add('is-active');
+   slides[next].setAttribute('aria-hidden','false');
+   current=next;
+   timer=setTimeout(showNext,10500);
+ }
+ function start(){ if(reduced || isPressed || timer) return; timer=setTimeout(showNext,10500); }
+ function pauseOnPress(){
+   isPressed=true;
+   if(timer){clearTimeout(timer);timer=null;}
+   if(resumeTimer){clearTimeout(resumeTimer);resumeTimer=null;}
+ }
+ function resumeAfterRelease(){
+   if(!isPressed) return;
+   isPressed=false;
+   resumeTimer=setTimeout(()=>{resumeTimer=null;start();},2500);
+ }
+ frame.addEventListener('pointerdown',pauseOnPress);
+ document.addEventListener('pointerup',resumeAfterRelease);
+ document.addEventListener('pointercancel',resumeAfterRelease);
+ frame.addEventListener('keydown',event=>{
+   if(event.key==='Enter' || event.key===' '){event.preventDefault();pauseOnPress();resumeAfterRelease();}
+ });
+ if(!reduced) start();
+})();
+
+
+// Teks berjalan berulang dengan gerakan lembut dari bawah ke atas.
+(function initRunningGreeting() {
+ const line = document.getElementById('lyricLine');
+ if (!line) return;
+ line.textContent = 'Selamat Hari Ibu untuk Neng ❤️';
+})();
+
+</script>
+
+<div id="celebration" aria-hidden="true"></div>
+<div id="finalPopup" role="dialog" aria-modal="true" aria-labelledby="finalTitle">
+ <div class="popup-card">
+  <div class="popup-flower">🌷✨🌸</div>
+  <h2 id="finalTitle">Aku yang Kagum padamu</h2>
+  <p>Untuk Neng, wanita hebat. ❤️</p>
+ </div>
+</div>
+
+
+
+
+
+<script>
+document.querySelectorAll('#photoSlideshow img').forEach((img, index) => {
+  img.addEventListener('error', function () {
+    if (!this.dataset.pagesFallback) {
+      this.dataset.pagesFallback = '1';
+      this.src = new URL('foto_' + String(index + 1).padStart(2, '0') + '.webp',
+        'https://sditmagung-commits.github.io/dibuka_ya/').href;
+    } else {
+      this.alt = 'Foto ' + (index + 1) + ' belum dapat dimuat. Periksa nama file di GitHub.';
+      this.style.objectFit = 'contain';
+    }
+  });
+});
+</script>
+
+<div id="reasonPopup" role="dialog" aria-modal="true" aria-labelledby="reasonPopupTitle">
+ <div class="rp-card">
+  <div class="rp-flower">🌷✨🌸</div>
+  <h2 id="reasonPopupTitle">Aku yang Kagum padamu</h2>
+  <p>Neng, jangan pernah meragukan dirimu sendiri. Ada banyak alasan untuk bangga menjadi dirimu. Salah satunya adalah Haura, dan salah satunya lagi adalah perjuanganmu yang tidak pernah berhenti.</p>
+  <div class="rp-close" id="rpClose" role="button" tabindex="0">Tutup 💗</div>
+ </div>
+</div>
+<script>
+// ===== Amplop surat + kartu alasan muncul satu per satu =====
+(function(){
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ function onVisible(el,th,cb){
+  if(!el) return;
+  if(!('IntersectionObserver' in window)){cb();return;}
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){io.disconnect();cb();}});},{threshold:th});
+  io.observe(el);
+ }
+ const env=document.getElementById('envelope');
+ const wrap=document.getElementById('envelopeWrap');
+ const reveal=document.getElementById('letterReveal');
+ const paper=document.getElementById('letterPaper');
+ const lines=Array.from(document.querySelectorAll('#letterPaper .l-line'));
+ const soundBtn=document.getElementById('soundToggle');
+ let opened=false,autoTimer=null,skip=false,soundOn=true,actx=null;
+
+ // Suara ketikan lembut dibuat langsung dengan WebAudio (tanpa file tambahan)
+ function getCtx(){
+  if(actx) return actx;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC) return null;
+  try{actx=new AC();}catch(e){actx=null;}
+  return actx;
+ }
+ let noiseBuf=null;
+ function tick(kind){
+  if(!soundOn||reduced) return;
+  const c=getCtx(); if(!c) return;
+  if(c.state==='suspended') c.resume();
+  const t=c.currentTime;
+  if(!noiseBuf){
+   const n=Math.floor(c.sampleRate*.03);
+   noiseBuf=c.createBuffer(1,n,c.sampleRate);
+   const d=noiseBuf.getChannelData(0);
+   for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+  }
+  const src=c.createBufferSource(); src.buffer=noiseBuf;
+  src.playbackRate.value=.9+Math.random()*.25;
+  const bp=c.createBiquadFilter(); bp.type='bandpass';
+  bp.frequency.value=(kind==='space'?1400:2100)+Math.random()*500; bp.Q.value=.9;
+  const g=c.createGain();
+  const vol=kind==='space'?.03:kind==='end'?.05:.04;
+  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0008,t+.045);
+  src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t);
+  // ketukan rendah yang sangat halus
+  const o=c.createOscillator(), og=c.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(kind==='end'?170:130,t);
+  og.gain.setValueAtTime(.014,t); og.gain.exponentialRampToValueAtTime(.0005,t+.05);
+  o.connect(og); og.connect(c.destination); o.start(t); o.stop(t+.06);
+ }
+ function toggleSound(){
+  soundOn=!soundOn;
+  soundBtn.textContent=soundOn?'🔊 Suara ketikan: nyala':'🔇 Suara ketikan: mati';
+  soundBtn.setAttribute('aria-pressed',String(soundOn));
+ }
+ if(soundBtn){
+  soundBtn.addEventListener('click',e=>{e.stopPropagation();toggleSound();});
+  soundBtn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleSound();}});
+ }
+
+ // Simpan teks asli tiap paragraf, kunci tinggi agar layout tidak bergeser saat mengetik
+ const fullText=lines.map(l=>l.textContent);
+ function lockHeights(){
+  lines.forEach((l,i)=>{l.style.minHeight='';});
+  lines.forEach((l,i)=>{l.style.minHeight=l.offsetHeight+'px';});
+ }
+ function keepInView(el){
+  const r=el.getBoundingClientRect();
+  const vh=window.innerHeight||document.documentElement.clientHeight;
+  if(r.bottom>vh-90) window.scrollBy({top:r.bottom-vh+150,behavior:'smooth'});
+ }
+ async function typeLetter(){
+  const caret=document.createElement('span'); caret.className='l-caret';
+  lines.forEach(l=>{l.textContent='';});
+  for(let p=0;p<lines.length&&!skip;p++){
+   const el=lines[p], chars=Array.from(fullText[p]);
+   el.appendChild(caret);
+   for(let i=0;i<chars.length&&!skip;i++){
+    const ch=chars[i];
+    const sp=document.createElement('span'); sp.className='l-ch'; sp.textContent=ch;
+    el.insertBefore(sp,caret);
+    if(ch===' ') tick('space'); else if(ch!=='\n') tick('key');
+    if(i%40===0) keepInView(el);
+    let d=40+Math.random()*30;
+    if(ch===' ') d+=10;
+    if('.!?'.includes(ch)) d=340; else if(',:;'.includes(ch)) d=170;
+    await wait(d);
+   }
+   if(!skip){ tick('end'); await wait(p===0?900:650); }
+  }
+  finishTyping();
+ }
+ function finishTyping(){
+  skip=true;
+  lines.forEach((l,i)=>{l.textContent=fullText[i];});
+ }
+ async function openLetter(){
+  if(opened) return; opened=true; clearTimeout(autoTimer);
+  getCtx(); if(actx&&actx.state==='suspended') actx.resume();
+  env.classList.add('open');
+  document.getElementById('envHint').style.visibility='hidden';
+  await wait(reduced?0:1900);
+  wrap.classList.add('done');
+  if(soundBtn&&!reduced) soundBtn.classList.add('show');
+  lockHeights();
+  reveal.classList.add('show');
+  if(reduced){finishTyping();return;}
+  await wait(1100);
+  typeLetter();
+ }
+ if(paper) paper.addEventListener('click',()=>{if(opened) finishTyping();});
+ if(env){
+  env.addEventListener('click',openLetter);
+  env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+  onVisible(env,.6,()=>{autoTimer=setTimeout(openLetter,7000);});
+ }
+ const cards=Array.from(document.querySelectorAll('#reasonList .fc'));
+ const note=document.getElementById('rNote');
+ const closing=document.getElementById('rClosing');
+ const countEl=document.getElementById('fcCount');
+ const popup=document.getElementById('reasonPopup');
+ let flipped=0;
+ function showPopup(){
+  popup.style.display='flex';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>popup.classList.add('show')));
+ }
+ function hidePopup(){
+  popup.classList.remove('show');
+  setTimeout(()=>{popup.style.display='none';},1200);
+  note&&note.classList.add('in');
+  closing&&closing.classList.add('in');
+ }
+ document.getElementById('rpClose').addEventListener('click',hidePopup);
+ document.getElementById('rpClose').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hidePopup();}});
+ function flip(c,i){
+  if(c.classList.contains('flipped')) return;
+  c.classList.add('flipped');
+  c.setAttribute('aria-label','Alasan ke-'+(i+1)+' sudah dibuka');
+  flipped++;
+  countEl.textContent=flipped+' dari '+cards.length+' alasan terbuka';
+  if(flipped===cards.length) setTimeout(showPopup,reduced?200:1600);
+ }
+ cards.forEach((c,i)=>{
+  c.addEventListener('click',()=>flip(c,i));
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(c,i);}});
+ });
+ onVisible(document.getElementById('reasonList'),.1,async()=>{
+  for(const c of cards){c.classList.add('in'); await wait(reduced?0:600);}
+ });
+})();
+</script>
+</body>
+</html>
