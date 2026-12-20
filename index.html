@@ -630,9 +630,11 @@ html { scroll-behavior:smooth; }
 .extra-title{margin:0 0 clamp(16px,3vh,24px);color:#873b59;font-family:Georgia,serif;font-size:clamp(19px,5.2vw,34px);line-height:1.3;width:100%;box-sizing:border-box;padding:0 4px;overflow-wrap:break-word}
 .envelope-wrap{display:flex;flex-direction:column;align-items:center;width:100%;overflow:hidden;max-height:520px;transition:max-height 1.1s ease .1s,opacity .9s ease,margin .9s ease}
 .envelope-wrap.done{max-height:0;opacity:0;margin:0;pointer-events:none}
-.envelope{position:relative;width:min(78vw,300px);aspect-ratio:3/2;cursor:pointer;margin:78px 0 6px;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 16px 26px rgba(133,68,90,.28));animation:envFloat 3.4s ease-in-out infinite;perspective:800px}
+.envelope{position:relative;width:min(78vw,300px);aspect-ratio:3/2;cursor:pointer;margin:78px 0 6px;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 16px 26px rgba(133,68,90,.28));animation:envFloat 3.4s ease-in-out infinite,envGlow 1.9s ease-in-out infinite;perspective:800px}
 .envelope.open{animation:none}
 @keyframes envFloat{50%{transform:translateY(-6px)}}
+/* Cahaya pink berdenyut di sekeliling amplop */
+@keyframes envGlow{0%,100%{filter:drop-shadow(0 0 6px rgba(255,105,160,.55)) drop-shadow(0 0 14px rgba(255,130,175,.35)) drop-shadow(0 16px 26px rgba(133,68,90,.28))}50%{filter:drop-shadow(0 0 14px rgba(255,80,150,1)) drop-shadow(0 0 30px rgba(255,105,165,.85)) drop-shadow(0 16px 26px rgba(133,68,90,.28))}}
 .envelope>div{position:absolute;left:0;right:0}
 .env-back{top:0;bottom:0;background:linear-gradient(145deg,#f9c6d5,#f2a9bf);border-radius:10px}
 .env-paper{left:8%!important;right:8%!important;top:6%;height:78%;background:#fffdfb;border-radius:6px;box-shadow:0 2px 8px rgba(133,68,90,.15);display:flex;align-items:center;justify-content:center;font-size:34px;transition:transform 1s cubic-bezier(.3,.7,.2,1) .55s;z-index:2}
@@ -931,9 +933,28 @@ function stopCelebrationAndShowMessage(){
  popup.style.display='flex';
  requestAnimationFrame(()=>requestAnimationFrame(()=>popup.classList.add('show')));
 }
+// Layar tetap menyala selama kejutan dibuka (Screen Wake Lock)
+let wakeLock=null, wakeWanted=false;
+async function requestWake(){
+ wakeWanted=true;
+ try{
+  if('wakeLock' in navigator && !wakeLock){
+   wakeLock=await navigator.wakeLock.request('screen');
+   wakeLock.addEventListener('release',()=>{wakeLock=null;});
+  }
+ }catch(e){wakeLock=null;}
+}
+function releaseWake(){
+ wakeWanted=false;
+ try{ if(wakeLock){wakeLock.release();} }catch(e){}
+ wakeLock=null;
+}
+// Layar dikunci ulang otomatis saat halaman kembali terlihat
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&wakeWanted) requestWake(); });
 let surpriseOpened=false;
 function unlock(){
  if(surpriseOpened) return; surpriseOpened=true;
+ requestWake();
  document.getElementById('gate').style.display='none';
  document.getElementById('surprise').style.display='flex';
  window.scrollTo({top:0,behavior:'smooth'});
@@ -944,6 +965,7 @@ function unlock(){
  startCelebration();
  const song=document.getElementById('song');
  song.addEventListener('ended',stopCelebrationAndShowMessage,{once:true});
+ song.addEventListener('ended',()=>{setTimeout(releaseWake,60000);},{once:true});
  song.play().catch(()=>{ document.querySelector('.player p').textContent='🎵 Tekan tombol Play untuk memulai lagu'; });
 }
 
