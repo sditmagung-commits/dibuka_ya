@@ -743,7 +743,13 @@ html { scroll-behavior:smooth; }
 .gate-foot-wrap{margin-top:12px;display:flex;flex-direction:column;align-items:center;}
 .gate-foot-btn{padding:9px 26px;border-radius:999px;background:#fffaf6;border:1.5px dashed #d99ab0;color:#a0506c;font:700 13px Arial,sans-serif;letter-spacing:.5px;box-shadow:none;}
 .gate-foot-btn:hover{transform:none;filter:none;}
-.gate-nunggu{margin:10px 0 0;max-width:320px;color:#8a4a66;font:italic 600 14px/1.5 Georgia,serif;}
+#nungguPopup{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(70,32,49,.22);backdrop-filter:blur(4px);opacity:0;transition:opacity .9s ease}
+#nungguPopup.show{display:flex;opacity:1}
+.nunggu-card{width:min(88vw,380px);box-sizing:border-box;padding:30px 24px;border-radius:26px;text-align:center;background:linear-gradient(145deg,#fffdfb,#ffe8ef);border:2px solid #f4d39a;box-shadow:0 18px 60px rgba(86,35,58,.25);transform:translateY(12px) scale(.97);transition:transform .9s ease}
+#nungguPopup.show .nunggu-card{transform:none}
+.nunggu-card .nw-flower{font-size:34px;margin-bottom:8px}
+.nunggu-card p{margin:0;color:#8f5a6c;font:600 clamp(15px,4vw,17px)/1.7 Georgia,serif}
+.nunggu-close{display:inline-block;margin-top:18px;padding:9px 22px;border-radius:999px;background:linear-gradient(135deg,#e77e9b,#bd456f);color:#fff;font:bold 13px Arial,sans-serif;box-shadow:0 8px 18px #bd456f44;cursor:pointer;}
 .gate-bawah{width:calc(100% + 32px);margin:-6px -16px 0;}
 .gate-bawah img{display:block;width:100%;height:auto;}
 @keyframes cdTick{from{opacity:.25;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -781,8 +787,7 @@ html { scroll-behavior:smooth; }
   </div>
   <div class="gate-ribbon">Simpan halaman ini dan kembali lagi ya 💗</div>
   <div class="gate-foot-wrap">
-   <button class="gate-foot-btn" type="button" onclick="document.getElementById('nunggu').hidden=false">Buka</button>
-   <p class="gate-nunggu" id="nunggu" hidden>Nungguin yaa... 🤭 Sabar ya, belum waktunya.</p>
+   <button class="gate-foot-btn" type="button" onclick="showNunggu()">Buka</button>
   </div>
   <div class="gate-bawah" aria-hidden="true"><img src="gate_bawah.webp" alt=""></div>
  </div>
@@ -1196,6 +1201,17 @@ document.querySelectorAll('#photoSlideshow img').forEach((img, index) => {
   for(const c of cards){c.classList.add('in'); await wait(reduced?0:600);}
  });
 })();
+</script>
+<div id="nungguPopup" role="dialog" aria-modal="true" aria-label="Pesan kecil" onclick="hideNunggu(event)">
+ <div class="nunggu-card">
+  <div class="nw-flower">🤭</div>
+  <p>Nungguin yaa... Sabar ya, belum waktunya.</p>
+  <span class="nunggu-close" role="button" tabindex="0" onclick="hideNunggu(event)">Tutup 💗</span>
+ </div>
+</div>
+<script>
+function showNunggu(){var el=document.getElementById("nungguPopup");el.style.display="flex";requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add("show");});});}
+function hideNunggu(e){var el=document.getElementById("nungguPopup");if(e&&e.target!==el&&!e.target.classList.contains("nunggu-close"))return;el.classList.remove("show");setTimeout(function(){el.style.display="none";},900);}
 </script>
 </body>
 </html>
