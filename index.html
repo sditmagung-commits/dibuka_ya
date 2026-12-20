@@ -718,57 +718,69 @@ html { scroll-behavior:smooth; }
 .rp-card p{margin:16px 0 0;color:#8f5a6c;font:600 clamp(15px,4vw,18px)/1.75 Georgia,serif}
 .rp-close{display:inline-block;margin-top:22px;padding:11px 26px;border-radius:999px;background:linear-gradient(135deg,#e77e9b,#bd456f);color:#fff;font:bold 14px Arial,sans-serif;box-shadow:0 8px 18px #bd456f44;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
-/* ===== Hitung mundur ===== */
-.cd-card{position:relative;overflow:hidden}
-.cd-card::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,196,214,.55) 85%,transparent 100%);animation:cdSpin 9s linear infinite;pointer-events:none;opacity:.7}
-.cd-card::after{content:"";position:absolute;inset:2px;border-radius:26px;background:rgba(255,250,247,.94);pointer-events:none}
-.cd-card>*{position:relative;z-index:1}
-@keyframes cdSpin{to{transform:rotate(360deg)}}
-.cd-row{display:flex;align-items:center;justify-content:center;gap:clamp(2px,1.2vw,8px);margin:20px 0 6px}
-.cd-unit{flex:1 1 0;max-width:92px;padding:clamp(12px,3.4vw,16px) 2px clamp(9px,2.6vw,12px);border-radius:18px;
- background:linear-gradient(160deg,#fffdfb,#ffe6ee);border:1px solid #fff;box-shadow:0 10px 22px rgba(133,68,90,.16),inset 0 -3px 0 rgba(245,170,194,.35)}
-.cd-num{font:700 clamp(28px,9.5vw,44px)/1 Georgia,serif;color:#873b59;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+/* ===== Gerbang depan: ilustrasi + hitung mundur gaya kalender ===== */
+[hidden]{display:none!important}
+#gate{display:block;padding:0;}
+.gate-wrap{width:100%;max-width:520px;margin:0 auto;padding:0 16px 18px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;}
+.gate-art{width:calc(100% + 32px);margin:0 -16px;}
+.gate-art img{display:block;width:100%;height:auto;}
+.gate-card{position:relative;width:100%;margin-top:-56px;box-sizing:border-box;padding:30px 16px 18px;text-align:center;background:linear-gradient(180deg,#fffaf3,#ffeef3);border:2px solid #efc58f;border-radius:30px 30px 24px 24px;box-shadow:0 18px 40px rgba(133,68,90,.25),inset 0 0 0 5px rgba(255,255,255,.75);}
+.gate-tulip{position:absolute;left:50%;top:-30px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 6px 14px rgba(133,68,90,.25);}
+.gate-title{margin:4px 0 2px;font:800 clamp(30px,9.2vw,44px)/1.08 "Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;color:#d62d68;text-shadow:0 2px 0 #fff,0 4px 0 #f5a3bf,0 0 14px rgba(255,255,255,.7);}
+.gate-sub{margin:10px 0 12px;font:italic 700 clamp(14px,4vw,16px)/1.4 Georgia,serif;color:#7d3553;}
+.cd-row{display:flex;align-items:flex-start;justify-content:center;gap:clamp(3px,1.6vw,8px);}
+.cd-unit{position:relative;flex:1 1 0;max-width:84px;min-width:0;background:#fff;border-radius:14px;box-shadow:0 10px 18px rgba(133,68,90,.22);}
+.cd-unit::before{content:"";position:absolute;left:14%;right:14%;top:-8px;height:12px;border-radius:4px;background:repeating-linear-gradient(90deg,#e7b04e 0 5px,transparent 5px 14px);}
+.cd-num{display:block;padding:13px 2px 10px;font:800 clamp(28px,9.4vw,40px)/1 "Arial Rounded MT Bold",Arial,sans-serif;color:#b3173f;font-variant-numeric:tabular-nums;letter-spacing:.5px;}
 .cd-num.tick{animation:cdTick .6s ease}
-@keyframes cdTick{from{opacity:.25;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.cd-lab{margin-top:7px;font:600 clamp(9.5px,2.6vw,11px)/1 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#b3738a}
-.cd-sep{flex:0 0 auto;color:#e58aa8;font-size:clamp(9px,2.6vw,13px);animation:cdBeat 1.6s ease-in-out infinite}
-@keyframes cdBeat{50%{transform:scale(1.35);opacity:.6}}
-.cd-date{margin-top:18px;color:#873b59;font:italic 600 clamp(14px,3.8vw,16.5px)/1.5 Georgia,serif}
-.cd-tip{margin-top:8px;color:#a87585;font:12.5px/1.5 Arial,sans-serif}
-#cdReady[hidden],#cdWait[hidden]{display:none}
+.cd-lab{display:block;padding:7px 0 6px;background:linear-gradient(180deg,#f9719c,#e02f70);color:#fff;font:800 clamp(9px,2.6vw,11px)/1 Arial,sans-serif;letter-spacing:1.6px;border-radius:0 0 14px 14px;}
+.cd-sep{flex:0 0 auto;align-self:center;margin-top:-6px;font-size:clamp(10px,3vw,14px);animation:cdBeat 1.6s ease-in-out infinite;}
+.cd-date{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin-top:16px;padding:9px 14px;border-radius:999px;background:#fff8f2;border:1px solid #efcfc0;font:700 clamp(12px,3.4vw,14px)/1.3 Arial,sans-serif;color:#6e3a4f;}
+.cd-skip{display:inline-block;margin-top:14px;padding:7px 14px;border-radius:999px;border:1px dashed #d98aa6;background:transparent;color:#a0506c;font:12px Arial,sans-serif;box-shadow:none;}
+.cd-skip:hover{transform:none;filter:none;}
+.cd-open{margin-top:12px;animation:cdPulse 2.2s ease-in-out infinite;}
 .cd-in{animation:cdFade 1.4s ease both}
-@keyframes cdFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.cd-open{margin-top:10px;animation:cdPulse 2.2s ease-in-out infinite}
+.gate-ribbon{margin-top:18px;width:calc(100% + 24px);box-sizing:border-box;padding:12px 18px;text-align:center;background:linear-gradient(180deg,#f9719c,#e0306f);color:#fff;font:italic 700 clamp(14px,4vw,16px)/1.35 Georgia,serif;border-radius:8px;box-shadow:0 8px 18px rgba(189,69,111,.3);}
+.gate-foot{margin-top:12px;max-width:340px;padding:11px 14px;box-sizing:border-box;border:1.5px dashed #d99ab0;border-radius:16px;background:#fffaf6;font:13px/1.5 Arial,sans-serif;color:#7a4a5c;}
+.gate-bawah{width:calc(100% + 32px);margin:-6px -16px 0;}
+.gate-bawah img{display:block;width:100%;height:auto;}
+@keyframes cdTick{from{opacity:.25;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes cdBeat{50%{transform:scale(1.35);opacity:.6}}
 @keyframes cdPulse{50%{transform:scale(1.05);box-shadow:0 12px 28px #bd456f66}}
-@media(prefers-reduced-motion:reduce){.cd-card::before,.cd-sep,.cd-open,.cd-num.tick{animation:none}}
+@keyframes cdFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.cd-sep,.cd-open,.cd-num.tick,.cd-in{animation:none}}
 </style>
 </head>
 <body>
 <div class="petals">✿　✧　　 ❀　　　 ✿　　❀　　✧　　 ✿</div>
-<section class="screen" id="gate">
- <div class="card cd-card">
-  <div class="kicker">Sebuah kejutan kecil untukmu</div>
-  <div class="flower">🌷</div>
-  <h1>Untuk Neng,<br>Wanita Hebat</h1>
-  <div id="cdWait">
-   <p class="sub">Kejutan ini akan terbuka dalam…</p>
-   <div class="cd-row" role="timer" aria-live="off" aria-label="Hitung mundur kejutan">
-    <div class="cd-unit"><div class="cd-num" id="cdD">00</div><div class="cd-lab">Hari</div></div>
-    <div class="cd-sep">✿</div>
-    <div class="cd-unit"><div class="cd-num" id="cdH">00</div><div class="cd-lab">Jam</div></div>
-    <div class="cd-sep">✿</div>
-    <div class="cd-unit"><div class="cd-num" id="cdM">00</div><div class="cd-lab">Menit</div></div>
-    <div class="cd-sep">✿</div>
-    <div class="cd-unit"><div class="cd-num cd-sec" id="cdS">00</div><div class="cd-lab">Detik</div></div>
+<section id="gate" aria-label="Hitung mundur kejutan">
+ <div class="gate-wrap">
+  <div class="gate-art"><img src="gate_atas.webp" alt="Ilustrasi ibu berhijab memeluk anaknya dengan balon hati dan bunga" width="941" height="640"></div>
+  <div class="gate-card">
+   <div class="gate-tulip" aria-hidden="true">🌷</div>
+   <h1 class="gate-title">Untuk Neng,<br>Wanita Hebat</h1>
+   <div id="cdWait">
+    <p class="gate-sub">Kejutan ini akan terbuka dalam…</p>
+    <div class="cd-row" role="timer" aria-live="off" aria-label="Sisa waktu menuju kejutan">
+     <div class="cd-unit"><span class="cd-num" id="cdD">00</span><span class="cd-lab">HARI</span></div>
+     <div class="cd-sep" aria-hidden="true">💗</div>
+     <div class="cd-unit"><span class="cd-num" id="cdH">00</span><span class="cd-lab">JAM</span></div>
+     <div class="cd-sep" aria-hidden="true">💗</div>
+     <div class="cd-unit"><span class="cd-num" id="cdM">00</span><span class="cd-lab">MENIT</span></div>
+     <div class="cd-sep" aria-hidden="true">💗</div>
+     <div class="cd-unit"><span class="cd-num" id="cdS">00</span><span class="cd-lab">DETIK</span></div>
+    </div>
+    <div class="cd-date"><span>📅 22 Desember 2026</span><span aria-hidden="true">|</span><span>🕛 pukul 00.00 WIB</span></div>
+    <button class="cd-skip" id="cdSkip" type="button" hidden>Lewati hitung mundur</button>
    </div>
-   <div class="cd-date">22 Desember 2026 &nbsp;·&nbsp; pukul 00.00 WIB</div>
-   <div class="cd-tip">Simpan halaman ini dan kembali lagi ya 💗</div>
+   <div id="cdReady" hidden>
+    <p class="gate-sub">Waktunya telah tiba. Ada sesuatu yang sudah menunggumu… 🌷</p>
+    <button class="cd-open" type="button" onclick="unlock()">Buka Kejutan ✨</button>
+   </div>
   </div>
-  <div id="cdReady" hidden>
-   <p class="sub">Waktunya telah tiba. Ada sesuatu yang sudah menunggumu… 🌷</p>
-   <button class="cd-open" onclick="unlock()">Buka Kejutan ✨</button>
-  </div>
-  <div class="foot">Dibuat dengan tulus, khusus untuk Neng & Haura</div>
+  <div class="gate-ribbon">Simpan halaman ini dan kembali lagi ya 💗</div>
+  <div class="gate-foot">Dibuat dengan tulus, khusus untuk Neng &amp; Haura</div>
+  <div class="gate-bawah" aria-hidden="true"><img src="gate_bawah.webp" alt=""></div>
  </div>
 </section>
 
@@ -906,6 +918,7 @@ function unlock(){
 (function initCountdown(){
  const TARGET=Date.parse('2026-12-22T00:00:00+07:00');
  const wait=document.getElementById('cdWait'), ready=document.getElementById('cdReady');
+ const skip=document.getElementById('cdSkip');
  const els={d:document.getElementById('cdD'),h:document.getElementById('cdH'),m:document.getElementById('cdM'),s:document.getElementById('cdS')};
  const two=n=>String(n).padStart(2,'0');
  const prev={};
@@ -928,8 +941,13 @@ function unlock(){
   setNum('m',two(Math.floor(t%3600/60)));
   setNum('s',two(t%60));
  }
- // Untuk uji coba oleh pembuat: tambahkan #coba di akhir alamat halaman
- if(location.hash==='#coba'){showReady();return;}
+ // Mode pratinjau pembuat: tambahkan #coba di akhir alamat halaman.
+ // Hanya mode ini yang menampilkan tombol "Lewati hitung mundur".
+ const PREVIEW = location.hash === '#coba';
+ if (PREVIEW && skip) {
+  skip.hidden = false;
+  skip.addEventListener('click', showReady);
+ }
  tick(); timer=setInterval(tick,250);
 })();
 
