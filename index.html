@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8dce5">
-<title>Kejutan Hari Ibu untuk Neng</title>
+<title>Untuk Neng 🌷</title>
 <style>
 :root{--rose:#d94f79;--deep:#873b59;--gold:#d5a64b;--cream:#fffaf5;}
 *{box-sizing:border-box}
@@ -717,19 +717,57 @@ html { scroll-behavior:smooth; }
 .rp-card h2{margin:0;color:#873b59;font-family:Georgia,serif;font-size:clamp(25px,7vw,40px);line-height:1.2;overflow-wrap:break-word}
 .rp-card p{margin:16px 0 0;color:#8f5a6c;font:600 clamp(15px,4vw,18px)/1.75 Georgia,serif}
 .rp-close{display:inline-block;margin-top:22px;padding:11px 26px;border-radius:999px;background:linear-gradient(135deg,#e77e9b,#bd456f);color:#fff;font:bold 14px Arial,sans-serif;box-shadow:0 8px 18px #bd456f44;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* ===== Hitung mundur ===== */
+.cd-card{position:relative;overflow:hidden}
+.cd-card::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,196,214,.55) 85%,transparent 100%);animation:cdSpin 9s linear infinite;pointer-events:none;opacity:.7}
+.cd-card::after{content:"";position:absolute;inset:2px;border-radius:26px;background:rgba(255,250,247,.94);pointer-events:none}
+.cd-card>*{position:relative;z-index:1}
+@keyframes cdSpin{to{transform:rotate(360deg)}}
+.cd-row{display:flex;align-items:center;justify-content:center;gap:clamp(2px,1.2vw,8px);margin:20px 0 6px}
+.cd-unit{flex:1 1 0;max-width:92px;padding:clamp(12px,3.4vw,16px) 2px clamp(9px,2.6vw,12px);border-radius:18px;
+ background:linear-gradient(160deg,#fffdfb,#ffe6ee);border:1px solid #fff;box-shadow:0 10px 22px rgba(133,68,90,.16),inset 0 -3px 0 rgba(245,170,194,.35)}
+.cd-num{font:700 clamp(28px,9.5vw,44px)/1 Georgia,serif;color:#873b59;font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.cd-num.tick{animation:cdTick .6s ease}
+@keyframes cdTick{from{opacity:.25;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.cd-lab{margin-top:7px;font:600 clamp(9.5px,2.6vw,11px)/1 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#b3738a}
+.cd-sep{flex:0 0 auto;color:#e58aa8;font-size:clamp(9px,2.6vw,13px);animation:cdBeat 1.6s ease-in-out infinite}
+@keyframes cdBeat{50%{transform:scale(1.35);opacity:.6}}
+.cd-date{margin-top:18px;color:#873b59;font:italic 600 clamp(14px,3.8vw,16.5px)/1.5 Georgia,serif}
+.cd-tip{margin-top:8px;color:#a87585;font:12.5px/1.5 Arial,sans-serif}
+#cdReady[hidden],#cdWait[hidden]{display:none}
+.cd-in{animation:cdFade 1.4s ease both}
+@keyframes cdFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cd-open{margin-top:10px;animation:cdPulse 2.2s ease-in-out infinite}
+@keyframes cdPulse{50%{transform:scale(1.05);box-shadow:0 12px 28px #bd456f66}}
+@media(prefers-reduced-motion:reduce){.cd-card::before,.cd-sep,.cd-open,.cd-num.tick{animation:none}}
 </style>
 </head>
 <body>
 <div class="petals">✿　✧　　 ❀　　　 ✿　　❀　　✧　　 ✿</div>
 <section class="screen" id="gate">
- <div class="card">
+ <div class="card cd-card">
   <div class="kicker">Sebuah kejutan kecil untukmu</div>
   <div class="flower">🌷</div>
   <h1>Untuk Neng,<br>Wanita Hebat</h1>
-  <p class="sub">Silakan ketik <strong>“neng hebat”</strong> untuk membuka kejutan spesial ini. 🌷</p>
-  <input id="password" type="password" placeholder="Masukkan password" autocomplete="off" aria-label="Password">
-  <button onclick="unlock()">Buka Kejutan ✨</button>
-  <div id="error" aria-live="polite"></div>
+  <div id="cdWait">
+   <p class="sub">Kejutan ini akan terbuka dalam…</p>
+   <div class="cd-row" role="timer" aria-live="off" aria-label="Hitung mundur kejutan">
+    <div class="cd-unit"><div class="cd-num" id="cdD">00</div><div class="cd-lab">Hari</div></div>
+    <div class="cd-sep">✿</div>
+    <div class="cd-unit"><div class="cd-num" id="cdH">00</div><div class="cd-lab">Jam</div></div>
+    <div class="cd-sep">✿</div>
+    <div class="cd-unit"><div class="cd-num" id="cdM">00</div><div class="cd-lab">Menit</div></div>
+    <div class="cd-sep">✿</div>
+    <div class="cd-unit"><div class="cd-num cd-sec" id="cdS">00</div><div class="cd-lab">Detik</div></div>
+   </div>
+   <div class="cd-date">22 Desember 2026 &nbsp;·&nbsp; pukul 00.00 WIB</div>
+   <div class="cd-tip">Simpan halaman ini dan kembali lagi ya 💗</div>
+  </div>
+  <div id="cdReady" hidden>
+   <p class="sub">Waktunya telah tiba. Ada sesuatu yang sudah menunggumu… 🌷</p>
+   <button class="cd-open" onclick="unlock()">Buka Kejutan ✨</button>
+  </div>
   <div class="foot">Dibuat dengan tulus, khusus untuk Neng & Haura</div>
  </div>
 </section>
@@ -848,27 +886,52 @@ function stopCelebrationAndShowMessage(){
  popup.style.display='flex';
  requestAnimationFrame(()=>requestAnimationFrame(()=>popup.classList.add('show')));
 }
+let surpriseOpened=false;
 function unlock(){
- const val=document.getElementById('password').value;
- if(val === 'neng hebat'){
-  document.getElementById('gate').style.display='none';
-  document.getElementById('surprise').style.display='flex';
-  window.scrollTo({top:0,behavior:'smooth'});
-  // Minta mode fullscreen melalui interaksi tombol login; jika ditolak, layout tetap memenuhi viewport.
-  const page=document.documentElement;
-  if(page.requestFullscreen){page.requestFullscreen().catch(()=>{});}
-  else if(page.webkitRequestFullscreen){try{page.webkitRequestFullscreen();}catch(e){}}
-  startCelebration();
-  const song=document.getElementById('song');
-  song.addEventListener('ended',stopCelebrationAndShowMessage,{once:true});
-  song.play().catch(()=>{ document.querySelector('.player p').textContent='🎵 Tekan tombol Play untuk memulai lagu'; });
- } else {
-  document.getElementById('error').textContent='Password belum tepat. Coba sekali lagi ya. 🌸';
-  document.getElementById('password').value='';
-  document.getElementById('password').focus();
- }
+ if(surpriseOpened) return; surpriseOpened=true;
+ document.getElementById('gate').style.display='none';
+ document.getElementById('surprise').style.display='flex';
+ window.scrollTo({top:0,behavior:'smooth'});
+ // Minta mode fullscreen melalui interaksi tombol; jika ditolak, layout tetap memenuhi viewport.
+ const page=document.documentElement;
+ if(page.requestFullscreen){page.requestFullscreen().catch(()=>{});}
+ else if(page.webkitRequestFullscreen){try{page.webkitRequestFullscreen();}catch(e){}}
+ startCelebration();
+ const song=document.getElementById('song');
+ song.addEventListener('ended',stopCelebrationAndShowMessage,{once:true});
+ song.play().catch(()=>{ document.querySelector('.player p').textContent='🎵 Tekan tombol Play untuk memulai lagu'; });
 }
-document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+
+// Hitung mundur: terbuka pada 22 Desember 2026 pukul 00.00 WIB
+(function initCountdown(){
+ const TARGET=Date.parse('2026-12-22T00:00:00+07:00');
+ const wait=document.getElementById('cdWait'), ready=document.getElementById('cdReady');
+ const els={d:document.getElementById('cdD'),h:document.getElementById('cdH'),m:document.getElementById('cdM'),s:document.getElementById('cdS')};
+ const two=n=>String(n).padStart(2,'0');
+ const prev={};
+ let timer=null;
+ function setNum(k,v){
+  if(prev[k]===v) return; prev[k]=v;
+  const el=els[k]; el.textContent=v;
+  el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+ }
+ function showReady(){
+  clearInterval(timer);
+  wait.hidden=true; ready.hidden=false; ready.classList.add('cd-in');
+ }
+ function tick(){
+  const diff=TARGET-Date.now();
+  if(diff<=0){showReady();return;}
+  const t=Math.floor(diff/1000);
+  setNum('d',two(Math.floor(t/86400)));
+  setNum('h',two(Math.floor(t%86400/3600)));
+  setNum('m',two(Math.floor(t%3600/60)));
+  setNum('s',two(t%60));
+ }
+ // Untuk uji coba oleh pembuat: tambahkan #coba di akhir alamat halaman
+ if(location.hash==='#coba'){showReady();return;}
+ tick(); timer=setInterval(tick,250);
+})();
 
 
 // Galeri fade: berganti perlahan. Sentuh/tahan foto untuk menjeda;
