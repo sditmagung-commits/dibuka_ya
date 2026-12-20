@@ -925,7 +925,7 @@ function unlock(){
 
 // Hitung mundur: terbuka pada 22 Desember 2026 pukul 06.15 WIB
 (function initCountdown(){
- const TARGET=Date.parse('2026-12-22T06:15:00+07:00');
+ const TARGET=(location.hash==='#coba')?0:Date.parse('2026-12-22T06:15:00+07:00'); // #coba = mode uji coba, langsung terbuka
  const wait=document.getElementById('cdWait'), ready=document.getElementById('cdReady');
  const els={d:document.getElementById('cdD'),h:document.getElementById('cdH'),m:document.getElementById('cdM'),s:document.getElementById('cdS')};
  const two=n=>String(n).padStart(2,'0');
